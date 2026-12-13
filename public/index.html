@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Solapark · Shade Designer</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <span class="name"><b>Sola</b>park</span>
+      <span class="sub">Shade designer</span>
+    </div>
+    <form id="search" class="search" autocomplete="off">
+      <input id="q" type="search" placeholder="Search an address, e.g. a shopping centre car park…">
+      <button type="submit">Search</button>
+      <div id="results" class="results" hidden></div>
+    </form>
+    <div class="right">
+      <label class="cur">Currency
+        <select id="currency">
+          <option value="EUR">EUR €</option>
+          <option value="CZK">CZK Kč</option>
+          <option value="USD">USD $</option>
+        </select>
+      </label>
+      <div class="menu">
+        <button id="menuBtn" class="ghost" aria-label="Project menu">Project ▾</button>
+        <div id="menuList" class="menulist" hidden>
+          <button id="exportBtn">Save project to a file</button>
+          <button id="importBtn">Open a project file…</button>
+          <button id="newBtn">Start a new project</button>
+        </div>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mapwrap">
+      <canvas id="map"></canvas>
+      <div class="tools" id="tools">
+        <button data-tool="hand" title="Move the map, select and edit (H)">
+          <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3"/></svg>Move</button>
+        <button data-tool="border" title="Draw the border of a parking lot (B)">
+          <svg viewBox="0 0 24 24"><path d="M4 18 9 5l11 4-4 11z"/><circle cx="4" cy="18" r="1.6"/><circle cx="9" cy="5" r="1.6"/><circle cx="20" cy="9" r="1.6"/><circle cx="16" cy="20" r="1.6"/></svg>Draw border</button>
+        <button data-tool="lane" title="Add or remove driving lanes (L)">
+          <svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18M7 12h2M11 12h2M15 12h2"/></svg>Lanes</button>
+        <button data-tool="charger" title="Put EV chargers on parking spaces (C)">
+          <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M13 7l-4 6h4l-2 4"/></svg>Chargers</button>
+        <button data-tool="exclude" title="Mark a place that can't get shade (X)">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>No-shade zone</button>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="drawbar" id="drawbar" hidden>
+        <button id="undoPt" class="ghost">Undo point</button>
+        <button id="cancelDraw" class="ghost">Cancel</button>
+        <button id="finishDraw">Finish</button>
+      </div>
+      <div class="layers measure">
+        <label><input type="checkbox" data-layer="sizes"> Measurements</label>
+        <label><input type="checkbox" data-layer="m2"> m² in the middle</label>
+      </div>
+      <div class="layers">
+        <label><input type="checkbox" data-layer="panels"> Shingles</label>
+        <label><input type="checkbox" data-layer="spaces"> Spaces</label>
+        <label><input type="checkbox" data-layer="lanes"> Lanes</label>
+        <label><input type="checkbox" data-layer="posts"> Posts</label>
+      </div>
+      <div class="busy" id="busy" hidden><span class="spin"></span><span id="busyText"></span></div>
+      <div class="attrib">Imagery © Esri, Maxar, Earthstar Geographics · Map data © OpenStreetMap contributors · Sun data © EU PVGIS</div>
+    </section>
+
+    <aside class="panel" id="panel">
+      <div id="totals" class="totals"></div>
+      <div id="areas"></div>
+      <details open class="box" id="workingsBox">
+        <summary>How it was worked out</summary>
+        <div id="steps"></div>
+      </details>
+      <details class="box" id="detectBox">
+        <summary>How the lanes were found</summary>
+        <div id="detInfo"></div>
+      </details>
+      <details class="box" id="assumeBox">
+        <summary>Assumptions (change any number)</summary>
+        <div id="assumptions"></div>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "solapark",
+  "version": "0.1.0",
+  "description": "Solapark – solar parking shade designer (school project)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
